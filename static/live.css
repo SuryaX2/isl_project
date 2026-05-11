@@ -1,0 +1,555 @@
+:root {
+    --bg: #060810;
+    --surface: #0c1018;
+    --surface2: #111622;
+    --border: #a1baff49;
+    --accent: #4af0a8;
+    --accent2: #7b6fff;
+    --red: #ff5a6a;
+    --text: #e8edf5;
+    --muted: #a8c8ff;
+    --glow: rgba(74, 240, 168, 0.25);
+    --flash-dur: 0.5s;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    /* font-family: "Syne", sans-serif; */
+    height: 100vh;
+    /* Force exact screen height */
+    overflow: hidden;
+    /* Strictly disable scrolling */
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Nav ── */
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 32px;
+    flex-shrink: 0;
+    background: var(--bg);
+    /* font-family: "Inter", sans-serif; */
+}
+
+.logo {
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    line-height: 1.5;
+    font-size: 0.75rem;
+    transition: opacity 0.2s;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+}
+
+.nav-links a:hover {
+    opacity: 0.6;
+}
+
+/* ── Toggle camera button ── */
+.toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    /* font-family: "Space Mono", monospace; */
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1.5px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    cursor: pointer;
+    transition: all 0.25s;
+    grid-column: 1 / -1;
+}
+
+.toggle-btn.active {
+    border-color: var(--red);
+    color: var(--red);
+    box-shadow: 0 0 16px rgba(255, 90, 106, 0.15);
+}
+
+.toggle-btn .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    transition: background 0.25s;
+}
+
+.toggle-btn.active .dot {
+    background: var(--red);
+    box-shadow: 0 0 8px var(--red);
+    animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.6;
+        transform: scale(1.3);
+    }
+}
+
+/* ── Main layout (NO SCROLLING) ── */
+.main {
+    display: grid;
+    grid-template-columns: minmax(auto, 800px) 340px;
+    /* Shrinks the camera width */
+    justify-content: center;
+    /* Centers the app in the middle of the screen */
+    gap: 20px;
+    padding: 16px 24px;
+    flex: 1;
+    height: calc(100vh - 65px);
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ── Camera column ── */
+.camera-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+    /* Crucial for shrinking */
+}
+
+/* ── Video wrapper ── */
+.video-wrap {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    /* Crucial for shrinking */
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    background: #000;
+    transition:
+        border-color var(--flash-dur),
+        box-shadow var(--flash-dur);
+}
+
+.video-wrap.flash {
+    border-color: var(--accent) !important;
+    box-shadow:
+        0 0 40px var(--glow),
+        inset 0 0 40px rgba(74, 240, 168, 0.06);
+}
+
+#camFeed {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Scales camera down proportionally without cutting edges */
+    display: block;
+}
+
+.cam-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--muted);
+    /* font-family: "Space Mono", monospace; */
+    font-size: 0.8rem;
+}
+
+.cam-placeholder svg {
+    opacity: 0.25;
+}
+
+/* ── Overlay stats on video ── */
+.video-stats {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-end;
+}
+
+.stat-pill {
+    /* font-family: "Space Mono", monospace; */
+    font-size: 0.65rem;
+    background: rgba(6, 8, 16, 0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 4px 10px;
+    color: var(--text);
+}
+
+.stat-pill .val {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* ── Predicted character display ── */
+.pred-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    /* Tighter padding */
+    flex-shrink: 0;
+}
+
+.pred-char-box {
+    width: 72px;
+    height: 60px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* clamp(): large font for single chars (A-Z, 1-9), shrinks for "Space" */
+    font-size: clamp(0.65rem, 4vw, 2.2rem);
+    font-weight: 800;
+    color: var(--accent);
+    transition: border-color 0.2s;
+    flex-shrink: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding: 0 4px;
+}
+
+.pred-meta {
+    flex: 1;
+}
+
+.pred-label {
+    /* font-family: "Space Mono", monospace; */
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+}
+
+.conf-track {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.conf-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    transition:
+        width 0.15s,
+        background 0.15s;
+    width: 0%;
+}
+
+.conf-fill.low {
+    background: var(--red);
+}
+
+.conf-text {
+    /* font-family: "Space Mono", monospace; */
+    font-size: 0.65rem;
+    color: var(--muted);
+}
+
+.stability-track {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 6px;
+}
+
+.stability-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.1s;
+    width: 0%;
+}
+
+/* ── Right panel ── */
+.right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: hidden;
+    /* Disabled scrolling */
+}
+
+/* ── Panel card ── */
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    /* Tighter padding */
+}
+
+.panel-title {
+    /* font-family: "Space Mono", monospace; */
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.panel-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+/* ── Result / sentence display ── */
+.result-box {
+    min-height: 60px;
+    /* Smaller */
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    /* font-family: "Space Mono", monospace; */
+    font-size: 1.1rem;
+    color: var(--text);
+    letter-spacing: 0.05em;
+    word-break: break-all;
+    line-height: 1.5;
+}
+
+.result-box:empty::before {
+    content: "Start signing...";
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.result-box .cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    background: var(--accent);
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ── Controls ── */
+.controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.ctrl-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    /* font-family: "Space Mono", monospace; */
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.ctrl-btn:hover {
+    border-color: var(--text);
+    color: var(--text);
+}
+
+.ctrl-btn.danger:hover {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.ctrl-btn.speak {
+    grid-column: 1 / -1;
+    border-color: var(--accent2);
+    color: var(--accent2);
+    padding: 12px;
+}
+
+.ctrl-btn.speak:hover {
+    background: rgba(123, 111, 255, 0.1);
+    box-shadow: 0 0 20px rgba(123, 111, 255, 0.2);
+}
+
+/* ── Autocomplete suggestions ── */
+.suggestions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-height: 32px;
+    max-height: 90px;
+    /* enough for 2 rows of chips + error text */
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 2px;
+    /* prevent scrollbar overlap */
+}
+
+/* Thin scrollbar for the suggestions box */
+.suggestions::-webkit-scrollbar {
+    width: 3px;
+}
+
+.suggestions::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.suggestions::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 2px;
+}
+
+.suggestion-chip {
+    /* font-family: "Space Mono", monospace; */
+    font-size: 0.72rem;
+    background: rgba(123, 111, 255, 0.1);
+    border: 1px solid rgba(123, 111, 255, 0.3);
+    color: var(--accent2);
+    padding: 6px 12px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: lowercase;
+}
+
+.suggestion-chip:hover {
+    background: rgba(123, 111, 255, 0.25);
+    box-shadow: 0 0 12px rgba(123, 111, 255, 0.2);
+}
+
+.sugg-loading {
+    font-size: 0.65rem;
+    color: var(--muted);
+    word-break: break-word;
+    /* long API error strings wrap instead of overflow */
+    white-space: normal;
+    width: 100%;
+}
+
+/* ── Analytics ── */
+.analytics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+}
+
+.ana-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 8px;
+    text-align: center;
+}
+
+.ana-val {
+    /* font-family: "Space Mono", monospace; */
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.ana-label {
+    /* font-family: "Space Mono", monospace; */
+    font-size: 0.55rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* ── Hands indicator ── */
+.hands-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border);
+    transition:
+        background 0.2s,
+        box-shadow 0.2s;
+}
+
+.hand-dot.active {
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+}
+
+.hands-label {
+    /* font-family: "Space Mono", monospace; */
+    font-size: 0.65rem;
+    color: var(--muted);
+}

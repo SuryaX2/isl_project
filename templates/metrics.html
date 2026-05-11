@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SignBridge | Metrics</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/metrics.css" />
+    <link rel="shortcut icon" href="/static/icon.svg" type="image/x-icon" />
+  </head>
+  <body>
+    <nav>
+      <a href="/" class="logo">
+        <img
+          src="/static/icon.svg"
+          alt="SignBridge Logo"
+          style="height: 2rem"
+        />
+      </a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/metrics">Metrics</a>
+        <a href="/live">Go Live</a>
+      </div>
+    </nav>
+
+    <div class="header-section">
+      <h1>Model Evaluation</h1>
+      <p>Performance Analytics & Confusion Matrices</p>
+    </div>
+
+    <div class="metrics-container">
+      <div class="img-card">
+        <img
+          src="/results/confusion_matrix.png"
+          alt="Confusion Matrix Heatmap"
+        />
+      </div>
+
+      <div class="img-card">
+        <img
+          src="/results/per_class_metrics.png"
+          alt="Per Class Precision Recall F1"
+        />
+      </div>
+
+      <div class="grid-2">
+        <div class="img-card">
+          <img
+            src="/results/confidence_distribution.png"
+            alt="Confidence Distribution Histogram"
+          />
+        </div>
+        <div class="img-card">
+          <img
+            src="/results/top_confusions.png"
+            alt="Top Confused Class Pairs"
+          />
+        </div>
+      </div>
+
+      <div class="img-card">
+        <img src="/results/roc_curves.png" alt="ROC Curves Grid" />
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SignBridge | About</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;800&display=swa"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/about.css" />
+    <link rel="shortcut icon" href="/static/icon.svg" type="image/x-icon" />
+  </head>
+  <body>
+    <div class="page">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+
+      <nav>
+        <a href="/" class="logo">
+          <img
+            src="/static/icon.svg"
+            alt="SignBridge Logo"
+            style="height: 2rem"
+          />
+        </a>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/about">About</a>
+          <a href="/metrics">Metrics</a>
+          <a href="/live">Go Live</a>
+        </div>
+      </nav>
+
+      <section class="hero">
+        <div class="fade-up">
+          <div class="eyebrow">Indian Sign Language Recognition</div>
+        </div>
+
+        <div class="fade-up">
+          <h1>
+            <div class="line1">Talk with</div>
+            <div class="line2">your hands.</div>
+          </h1>
+          <p class="subtitle">
+            A real-time ISL recognition system powered by a Keypoint
+            Transformer.<br />
+            35 signs · MediaPipe · Gemini Autocomplete · TTS
+          </p>
+        </div>
+
+        <div class="fade-up">
+          <a href="/live" class="btn-go">
+            <span>Go Live</span>
+            <svg
+              class="arrow"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="features fade-up">
+          <div class="feat-card">
+            <div class="feat-icon">🤚</div>
+            <div class="feat-title">Dual-Hand Tracking</div>
+            <div class="feat-desc">
+              MediaPipe detects both hands simultaneously with 21 landmarks
+              each.
+            </div>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon">✨</div>
+            <div class="feat-title">Gemini Autocomplete</div>
+            <div class="feat-desc">
+              AI word suggestions as you spell — tap to complete instantly.
+            </div>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon">🔊</div>
+            <div class="feat-title">Text-to-Speech</div>
+            <div class="feat-desc">
+              Speak your signed sentence aloud with one click.
+            </div>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon">📊</div>
+            <div class="feat-title">Live Analytics</div>
+            <div class="feat-desc">
+              Signs-per-minute, FPS counter, confidence meter — in real time.
+            </div>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon">🤚</div>
+            <div class="feat-title">Custom Space Sign</div>
+            <div class="feat-desc">
+              Add a custom space sign to separate words in sentences for better
+              TTS results.
+            </div>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon">🎉</div>
+            <div class="feat-title">Metrics</div>
+            <div class="feat-desc">
+              signing performance with detailed metrics and analytics.
+            </div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <span class="pill">PyTorch</span>
+          <span class="pill">MediaPipe</span>
+          <span class="pill">FastAPI</span>
+          <span class="pill">Gemini 1.5 Flash</span>
+          <span class="pill">WebSocket</span>
+          <span class="pill">Web Speech API</span>
+          <span class="pill">GTX 1650</span>
+        </div>
+      </section>
+
+      <footer>
+        Built with ISL dataset · Keypoint Transformer architecture · 2025
+      </footer>
+    </div>
+  </body>
+</html>

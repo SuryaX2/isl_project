@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SignBridge | Home</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/index.css" />
+    <link rel="icon" type="image/x-icon" href="/static/icon.svg" />
+  </head>
+  <body>
+    <nav>
+      <a href="/" class="logo">
+        <img src="/static/icon.svg" alt="SignBridge Logo" style="height: 2rem" />
+      </a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/metrics">Metrics</a>
+        <a href="/live">Go Live</a>
+      </div>
+    </nav>
+
+    <div class="video-bg">
+      <video autoplay loop muted playsinline>
+        <source src="/static/video.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="hero-text">
+      <h1>SignBridge</h1>
+      <h2>- Real-time Indian Sign Language Recognition</h2>
+    </div>
+  </body>
+  <script>
+    const video = document.querySelector(".video-bg video");
+    video.playbackRate = 1.5;
+  </script>
+</html>

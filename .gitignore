@@ -1,0 +1,13 @@
+data/
+saved_models/
+results/
+venv/
+__pycache__/
+*.pt
+*.pth
+*.ckpt
+*.log
+*.egg-info/
+dist/
+build/
+.DS_Store
